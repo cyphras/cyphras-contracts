@@ -512,3 +512,20 @@ func TestTheSanctionsGuardCountsTheStellarAddresses(t *testing.T) {
 		t.Fatal("the previous list was dropped")
 	}
 }
+
+func TestAListInTheShapeOfTheExampleFileIsRead(t *testing.T) {
+	doc := fmt.Sprintf("{\n  \"version\": \"1\",\n  \"updated_at\": \"2026-10-01T00:00:00Z\",\n  \"entries\": [\n    {\n      \"address\": %q,\n      \"reason\": 2,\n      \"source\": \"incident report URL\"\n    },\n    {\n      \"address\": %q,\n      \"reason\": 1,\n      \"source\": \"incident report URL\"\n    }\n  ]\n}\n", thief, contract)
+	path := filepath.Join(t.TempDir(), "exploits.json")
+	if err := os.WriteFile(path, []byte(doc), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	s := NewFileSource("curated_list", path, 365*24*time.Hour)
+	if err := s.Refresh(context.Background()); err != nil {
+		t.Fatal(err)
+	}
+	for _, a := range []string{thief, contract} {
+		if _, ok := s.Lookup(a); !ok {
+			t.Fatalf("%s is not on the list", a)
+		}
+	}
+}
