@@ -14,6 +14,7 @@ import {
   type TxProof,
 } from "../../src/extdata.ts";
 import { P } from "../../src/field.ts";
+import { decodeMuxedContract } from "../../src/strkey.ts";
 import { parseVerifyingKey, verifyGroth16 } from "../../src/groth16.ts";
 import { EMPTY_ROOT, LEVELS, ZEROS } from "../../src/merkle.ts";
 import { compress } from "../../src/poseidon2.ts";
@@ -166,9 +167,26 @@ const REFUND_DELAY = DAY;
 const VK = parseVerifyingKey(JSON.parse(new TextDecoder().decode(TRAPDOOR_VK)));
 
 export function baseAccount(address: string): string {
+  const muxed = decodeMuxedContract(address);
+  if (muxed !== undefined) return muxed.contract;
   return StrKey.isValidMed25519PublicKey(address)
     ? MuxedAccount.fromAddress(address, "0").baseAccount().accountId()
     : address;
+}
+
+// An address as the vault's events and entries carry it, a muxed contract one included, which the
+// Stellar library's Address does not take.
+export function addressVal(address: string): xdr.ScVal {
+  const muxed = decodeMuxedContract(address);
+  if (muxed === undefined) return new Address(address).toScVal();
+  return xdr.ScVal.scvAddress(
+    xdr.ScAddress.scAddressTypeMuxedContract(
+      new xdr.MuxedContract({
+        id: new xdr.Uint64(muxed.id),
+        contractId: StrKey.decodeContract(muxed.contract) as unknown as xdr.ContractId,
+      }),
+    ),
+  );
 }
 
 // The vault's tree as the contract keeps it: the frontier of the last insertion, so that each new
@@ -535,7 +553,7 @@ export class MockVault {
         ["id", u64(id)],
         ["ext_amount", i128(ext.extAmount)],
         ["fee", i128(ext.fee)],
-        ["recipient", new Address(ext.recipient).toScVal()],
+        ["recipient", addressVal(ext.recipient)],
         ["relayer", new Address(ext.relayer).toScVal()],
       ]);
       return;
@@ -558,7 +576,7 @@ export class MockVault {
     this.#emit("settled", [
       ["ext_amount", i128(extAmount)],
       ["fee", i128(fee)],
-      ["recipient", new Address(recipient).toScVal()],
+      ["recipient", addressVal(recipient)],
       ["relayer", new Address(relayer).toScVal()],
       ["exit_id", exitId === undefined ? xdr.ScVal.scvVoid() : u64(exitId)],
     ]);
@@ -575,7 +593,7 @@ export class MockVault {
   // part that does, payout first, and the rest stays at the head. An exit with a part the asset
   // contract refuses is set aside as stranded with everything it still owes.
   // An exit another wallet's transaction queued at the tail, backed by that wallet's notes.
-  queueOther(recipient: string, payout: bigint): void {
+  queueOther(recipient: string, payout: bigint, relayer = recipient): void {
     const id = this.exitTail++;
     this.tvl += payout;
     this.queuedTotal += payout;
@@ -588,7 +606,7 @@ export class MockVault {
       movedPayout: 0n,
       movedFee: 0n,
       recipient,
-      relayer: recipient,
+      relayer,
       queuedAt: this.timestamp,
       txHash: this.txHash,
       ledger: this.ledger,
@@ -602,8 +620,8 @@ export class MockVault {
       ["id", u64(id)],
       ["ext_amount", i128(-payout)],
       ["fee", i128(0n)],
-      ["recipient", new Address(recipient).toScVal()],
-      ["relayer", new Address(recipient).toScVal()],
+      ["recipient", addressVal(recipient)],
+      ["relayer", new Address(relayer).toScVal()],
     ]);
   }
 
@@ -912,7 +930,7 @@ export class MockVault {
       ["fee", i128(e.fee)],
       ["payout", i128(e.payout)],
       ["queued_at", u64(e.queuedAt)],
-      ["recipient", new Address(e.recipient).toScVal()],
+      ["recipient", addressVal(e.recipient)],
       ["relayer", new Address(e.relayer).toScVal()],
     ]);
   }

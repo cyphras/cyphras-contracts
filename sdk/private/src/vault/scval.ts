@@ -1,5 +1,6 @@
 import { Address, scValToBigInt, xdr } from "@stellar/stellar-sdk/base";
 import { CyphrasError } from "../errors.ts";
+import { encodeMuxedContract } from "../strkey.ts";
 
 // Readers for the ScVal shapes #[contracttype] produces. Structs are maps keyed by field name and
 // read by name, so a field added to a vault type does not break them; a missing or mistyped field
@@ -101,5 +102,10 @@ export function addressOf(value: xdr.ScVal, what: string): string {
   if (value.switch().name !== "scvAddress") {
     throw new CyphrasError("rpc_error", `${what} is not an address`);
   }
-  return Address.fromScAddress(value.address()).toString();
+  const address = value.address();
+  if (address.switch().name === "scAddressTypeMuxedContract") {
+    const muxed = address.muxedContract();
+    return encodeMuxedContract(Uint8Array.from(muxed.contractId()), BigInt(muxed.id().toString()));
+  }
+  return Address.fromScAddress(address).toString();
 }

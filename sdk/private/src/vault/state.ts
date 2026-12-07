@@ -11,6 +11,7 @@ import { bytesToHex, hexToBytes } from "../bytes.ts";
 import { fail } from "../errors.ts";
 import { isMuxedAccountId } from "../extdata.ts";
 import { type SorobanRpc, keyId } from "../net/rpc.ts";
+import { decodeMuxedContract } from "../strkey.ts";
 import { Struct } from "./scval.ts";
 
 // The vault's storage keys are a #[contracttype] enum: a vector of the variant's symbol and its
@@ -101,9 +102,11 @@ export const vaultKeys = (vault: string, wasmHash: string, token: string): xdr.L
 
 // The entries a payment of the pool asset to an address writes: for the native asset the account,
 // for an issued one the account's trustline and nothing for its issuer, and for a contract its
-// balance in the asset contract. A muxed address pays its account.
+// balance in the asset contract. A muxed address pays its account or contract.
 export function payKeys(token: string, assetName: string, address: string): xdr.LedgerKey[] {
   if (StrKey.isValidContract(address)) return [balanceKey(token, address)];
+  const muxed = decodeMuxedContract(address);
+  if (muxed !== undefined) return [balanceKey(token, muxed.contract)];
   const account = baseAccount(address);
   if (assetName === "native") return [accountKey(account)];
   return assetName.endsWith(`:${account}`) ? [] : [trustlineKey(account, assetName)];
