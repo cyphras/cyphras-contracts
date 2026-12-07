@@ -3,7 +3,7 @@
 // verified for real against the trapdoor key.
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
-import { Address, MuxedAccount, StrKey, nativeToScVal, xdr } from "@stellar/stellar-base";
+import { Address, MuxedAccount, StrKey, nativeToScVal, xdr } from "@stellar/stellar-sdk/base";
 import { parseVaultErrors } from "../../scripts/vault-errors.ts";
 import { bytesToHex, hexToBytes } from "../../src/bytes.ts";
 import {

@@ -1,4 +1,4 @@
-import type { xdr } from "@stellar/stellar-base";
+import type { xdr } from "@stellar/stellar-sdk/base";
 import type { PinnedArtifacts } from "../artifacts.ts";
 import { bytesToHex, randomBytes } from "../bytes.ts";
 import type { Deployment } from "../deployments.ts";

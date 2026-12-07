@@ -7,7 +7,7 @@ import {
   type Transaction,
   TransactionBuilder,
   xdr,
-} from "@stellar/stellar-base";
+} from "@stellar/stellar-sdk/base";
 import { CyphrasError } from "../../src/errors.ts";
 import type { FetchLike } from "../../src/net/http.ts";
 import { MemoryStore } from "../../src/storage.ts";

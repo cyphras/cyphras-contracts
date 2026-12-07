@@ -5,7 +5,7 @@ import { ed25519 } from "@noble/curves/ed25519";
 import { base64, base64nopad, base64url, base64urlnopad } from "@scure/base";
 import { mnemonicToSeedSync, validateMnemonic } from "@scure/bip39";
 import { wordlist } from "@scure/bip39/wordlists/english";
-import { StrKey } from "@stellar/stellar-base";
+import { StrKey } from "@stellar/stellar-sdk/base";
 import { encodeAddress } from "../../src/address.ts";
 import { bytesToHex, hexToBytes, utf8 } from "../../src/bytes.ts";
 import { CyphrasError } from "../../src/errors.ts";

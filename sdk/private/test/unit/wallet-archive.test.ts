@@ -4,7 +4,7 @@ import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { describe, it } from "node:test";
 import { gunzipSync, gzipSync } from "node:zlib";
-import { nativeToScVal, xdr } from "@stellar/stellar-base";
+import { nativeToScVal, xdr } from "@stellar/stellar-sdk/base";
 import { PINNED_ARCHIVES, PINNED_DEPLOYMENTS } from "../../src/deployments.ts";
 import { CyphrasError } from "../../src/errors.ts";
 import type { FetchLike } from "../../src/net/http.ts";

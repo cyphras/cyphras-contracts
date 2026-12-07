@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { nativeToScVal, xdr } from "@stellar/stellar-base";
+import { nativeToScVal, xdr } from "@stellar/stellar-sdk/base";
 import { P } from "../../src/field.ts";
 import type { FetchLike } from "../../src/net/http.ts";
 import { MemoryStore } from "../../src/storage.ts";

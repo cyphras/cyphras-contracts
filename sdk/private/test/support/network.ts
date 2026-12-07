@@ -7,7 +7,7 @@ import {
   StrKey,
   type Transaction,
   TransactionBuilder,
-} from "@stellar/stellar-base";
+} from "@stellar/stellar-sdk/base";
 import { bigIntToBytesBE, bytesToHex } from "../../src/bytes.ts";
 import type { Deployment } from "../../src/deployments.ts";
 import { computeDomain } from "../../src/domain.ts";

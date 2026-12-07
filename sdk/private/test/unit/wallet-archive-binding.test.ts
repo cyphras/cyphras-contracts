@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { nativeToScVal, xdr } from "@stellar/stellar-base";
+import { nativeToScVal, xdr } from "@stellar/stellar-sdk/base";
 import { PINNED_ARCHIVES, PINNED_DEPLOYMENTS, archiveUrls } from "../../src/deployments.ts";
 import { CyphrasError } from "../../src/errors.ts";
 import { CommitmentTree } from "../../src/merkle.ts";

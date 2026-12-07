@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import { sha256 } from "@noble/hashes/sha2";
-import { StrKey, nativeToScVal, xdr } from "@stellar/stellar-base";
+import { StrKey, nativeToScVal, xdr } from "@stellar/stellar-sdk/base";
 import { bytesToHex, utf8 } from "../../src/bytes.ts";
 import { CyphrasError } from "../../src/errors.ts";
 import { P } from "../../src/field.ts";

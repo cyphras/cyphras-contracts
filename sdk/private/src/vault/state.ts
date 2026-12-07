@@ -6,7 +6,7 @@ import {
   nativeToScVal,
   scValToBigInt,
   xdr,
-} from "@stellar/stellar-base";
+} from "@stellar/stellar-sdk/base";
 import { bytesToHex, hexToBytes } from "../bytes.ts";
 import { fail } from "../errors.ts";
 import { isMuxedAccountId } from "../extdata.ts";

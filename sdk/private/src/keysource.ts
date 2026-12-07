@@ -3,7 +3,7 @@ import { sha256, sha512 } from "@noble/hashes/sha2";
 import { base64, base64nopad, base64url, base64urlnopad } from "@scure/base";
 import { generateMnemonic, mnemonicToSeed, validateMnemonic } from "@scure/bip39";
 import { wordlist } from "@scure/bip39/wordlists/english";
-import { StrKey } from "@stellar/stellar-base";
+import { StrKey } from "@stellar/stellar-sdk/base";
 import { bytesToHex, concatBytes, equalBytes, hexToBytes, utf8 } from "./bytes.ts";
 import { fail, isDeclinedSignature } from "./errors.ts";
 import { type Network, SEED_LENGTH, checkAccount, deriveStoreKey } from "./keys.ts";

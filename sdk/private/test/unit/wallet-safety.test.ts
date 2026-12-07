@@ -6,7 +6,7 @@ import {
   type Transaction,
   nativeToScVal,
   xdr,
-} from "@stellar/stellar-base";
+} from "@stellar/stellar-sdk/base";
 import { decodeAddress } from "../../src/address.ts";
 import { bytesToHex, randomBytes } from "../../src/bytes.ts";
 import { encryptOutput } from "../../src/encryption.ts";

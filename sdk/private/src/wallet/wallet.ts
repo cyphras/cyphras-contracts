@@ -1,6 +1,6 @@
 import { expand, extract } from "@noble/hashes/hkdf";
 import { sha512 } from "@noble/hashes/sha2";
-import { scValToBigInt, xdr } from "@stellar/stellar-base";
+import { scValToBigInt, xdr } from "@stellar/stellar-sdk/base";
 import {
   decodeViewingKey,
   encodeAddress,

@@ -1,4 +1,4 @@
-import { Address, scValToBigInt, xdr } from "@stellar/stellar-base";
+import { Address, scValToBigInt, xdr } from "@stellar/stellar-sdk/base";
 import { CyphrasError } from "../errors.ts";
 
 // Readers for the ScVal shapes #[contracttype] produces. Structs are maps keyed by field name and

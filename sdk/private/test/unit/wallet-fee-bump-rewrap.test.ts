@@ -6,7 +6,7 @@ import {
   type Transaction,
   TransactionBuilder,
   xdr,
-} from "@stellar/stellar-base";
+} from "@stellar/stellar-sdk/base";
 import { bytesToHex } from "../../src/bytes.ts";
 import { CyphrasError } from "../../src/errors.ts";
 import type { FetchLike } from "../../src/net/http.ts";
