@@ -339,7 +339,11 @@ const (
 // FollowNullifiers takes into the spent set the nullifiers the vault's new_nullifier events name,
 // from the oldest ledger the RPC keeps on the first round and from where it stopped after that.
 func (r *Relayer) FollowNullifiers(ctx context.Context) error {
-	src := follow.RPCSource{Client: r.rpc, Contract: r.cfg.Vault, Topics: newNullifierTopics(), PageLimit: 1000}
+	topics, err := newNullifierTopics()
+	if err != nil {
+		return err
+	}
+	src := follow.RPCSource{Client: r.rpc, Contract: r.cfg.Vault, Topics: topics, PageLimit: 1000}
 	for range nullifierReads {
 		h, err := r.rpc.GetHealth(ctx)
 		if err != nil {
@@ -371,10 +375,12 @@ func (r *Relayer) FollowNullifiers(ctx context.Context) error {
 	return nil
 }
 
-func newNullifierTopics() []protocol.TopicFilter {
-	sym := xdr.ScSymbol("new_nullifier")
-	name := xdr.ScVal{Type: xdr.ScValTypeScvSymbol, Sym: &sym}
-	return []protocol.TopicFilter{{{ScVal: &name}}}
+func newNullifierTopics() ([]protocol.TopicFilter, error) {
+	name, err := follow.Segment(vault.Symbol("new_nullifier"))
+	if err != nil {
+		return nil, err
+	}
+	return []protocol.TopicFilter{{name}}, nil
 }
 
 // readRoots reads the vault's root history.
