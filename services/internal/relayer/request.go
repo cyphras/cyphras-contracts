@@ -149,7 +149,9 @@ func (b *SubmitBody) Parse() (Request, error) {
 			return r, errBadRequest
 		}
 	}
-	if r.Ext.Vault[0] != 'C' || r.Ext.Relayer[0] != 'G' {
+	// The vault accepts a muxed contract recipient, but no client sends one and the relayer pays the
+	// network fee of a relay it cannot yet prove pays out.
+	if r.Ext.Vault[0] != 'C' || r.Ext.Relayer[0] != 'G' || r.Ext.Recipient[0] == 'W' {
 		return r, errBadRequest
 	}
 	r.NotBefore = b.NotBefore
