@@ -549,7 +549,11 @@ func (r *Relayer) balanceLapses(ctx context.Context, address string, latest uint
 	if inst == nil {
 		return false, errors.New("relayer: the vault is not read yet")
 	}
-	key, err := vault.BalanceKey(inst.Config.Token, address)
+	holder, err := vault.AccountOf(address)
+	if err != nil {
+		return false, err
+	}
+	key, err := vault.BalanceKey(inst.Config.Token, holder)
 	if err != nil {
 		return false, err
 	}
@@ -563,9 +567,11 @@ func (r *Relayer) balanceLapses(ctx context.Context, address string, latest uint
 	return e.LiveUntil != nil && uint64(*e.LiveUntil) < uint64(latest)+balanceMargin, nil
 }
 
-// contractAddress reports a contract's address; a muxed address is an account's.
+// contractAddress reports a contract's address, or a muxed address of one; a muxed address of an
+// account is an account's.
 func contractAddress(address string) bool {
-	return strings.HasPrefix(address, "C")
+	account, err := vault.AccountOf(address)
+	return err == nil && strings.HasPrefix(account, "C")
 }
 
 // guard refuses while relaying is paused, and refuses the notes and destination of a relay that

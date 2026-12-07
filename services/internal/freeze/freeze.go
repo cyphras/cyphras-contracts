@@ -90,6 +90,10 @@ func (s Set) addAddress(a xdr.ScAddress) {
 		if g, err := strkey.Encode(strkey.VersionByteAccountID, a.MuxedAccount.Ed25519[:]); err == nil {
 			s.Accounts[g] = true
 		}
+	case xdr.ScAddressTypeScAddressTypeMuxedContract:
+		if c, err := strkey.Encode(strkey.VersionByteContract, a.MuxedContract.ContractId[:]); err == nil {
+			s.Contracts[c] = true
+		}
 	}
 }
 
@@ -114,7 +118,7 @@ func (s Set) walk(v xdr.ScVal) {
 	}
 }
 
-// Touches reports whether the freeze touches a G, M or C address.
+// Touches reports whether the freeze touches a G, M, C or W address.
 func (s Set) Touches(address string) bool {
 	account, err := vault.AccountOf(address)
 	if err != nil {

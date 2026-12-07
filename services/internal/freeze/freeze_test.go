@@ -4,6 +4,7 @@ import (
 	"context"
 	"testing"
 
+	"github.com/stellar/go-stellar-sdk/strkey"
 	"github.com/stellar/go-stellar-sdk/xdr"
 
 	"github.com/cyphras/cyphras-contracts/services/internal/rpc/rpctest"
@@ -78,5 +79,29 @@ func TestAnEmptyListFreezesNothing(t *testing.T) {
 	}
 	if _, err := Parse([]xdr.EncodedLedgerKey{{1, 2, 3}}); err == nil {
 		t.Fatal("garbage key accepted")
+	}
+}
+
+func TestAFrozenBalanceOfAMuxedContractFreezesItsContract(t *testing.T) {
+	raw, err := strkey.Decode(strkey.VersionByteContract, vaultID)
+	if err != nil {
+		t.Fatal(err)
+	}
+	muxed, err := strkey.Encode(strkey.VersionByteMuxedContract, append(raw, 0, 0, 0, 0, 0, 0, 0, 9))
+	if err != nil {
+		t.Fatal(err)
+	}
+	balance, err := vault.BalanceKey(tokenID, muxed)
+	s, perr := Parse([]xdr.EncodedLedgerKey{encode(t, balance, err)})
+	if perr != nil {
+		t.Fatal(perr)
+	}
+	for _, a := range []string{muxed, vaultID} {
+		if !s.Touches(a) {
+			t.Fatalf("%s not frozen", a)
+		}
+	}
+	if s.Touches(stranger) {
+		t.Fatal("an unrelated account is frozen")
 	}
 }
