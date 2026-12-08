@@ -58,11 +58,11 @@ attached to the [`mainnet-ceremony-v2-2026-10-14`][ceremony] release.
 [ceremony]: https://github.com/cyphras/cyphras-contracts/releases/tag/mainnet-ceremony-v2-2026-10-14
 
 ```
-npm install @cyphras/private @cyphras/private-prover-snarkjs @stellar/stellar-sdk@^16.4.0
+npm install @cyphras/private @cyphras/private-prover-snarkjs @stellar/stellar-sdk@^16.4.1
 ```
 
-Requires Node.js 22.18 or later, or a browser. `@stellar/stellar-sdk` `^16.4.0` is the peer
-dependency, the 16.x line from 16.4.0 on; the package is ESM, and an app that imports
+Requires Node.js 22.18 or later, or a browser. `@stellar/stellar-sdk` `^16.4.1` is the peer
+dependency, the 16.x line from 16.4.1 on; the package is ESM, and an app that imports
 `@stellar/stellar-sdk` or `@stellar/stellar-sdk/base` shares one copy of its XDR types with it.
 Below, `words` is a mnemonic, `artifacts` loads the circuit files
 `transaction.wasm`, `transaction.zkey` and `verification_key.json`, which the SDK checks
