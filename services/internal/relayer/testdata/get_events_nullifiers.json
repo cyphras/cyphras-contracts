@@ -1,0 +1,2 @@
+{"jsonrpc":"2.0","id":2,"method":"getEvents","params":{"startLedger":1,"endLedger":1501,"filters":[{"type":"contract","contractIds":["CBYJTWEOBJL52FA7J7JNDVM65TW64PXO2EIQBF5YVEE3OROZSBVMP2N5"],"topics":[["AAAADwAAAA1uZXdfbnVsbGlmaWVyAAAA"]]}],"pagination":{"limit":1000}}}
+{"jsonrpc":"2.0","id":3,"method":"getEvents","params":{"filters":[{"type":"contract","contractIds":["CBYJTWEOBJL52FA7J7JNDVM65TW64PXO2EIQBF5YVEE3OROZSBVMP2N5"],"topics":[["AAAADwAAAA1uZXdfbnVsbGlmaWVyAAAA"]]}],"pagination":{"cursor":"0000000004294971392-0000000000","limit":1000}}}

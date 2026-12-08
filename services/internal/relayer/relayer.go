@@ -339,7 +339,11 @@ const (
 // FollowNullifiers takes into the spent set the nullifiers the vault's new_nullifier events name,
 // from the oldest ledger the RPC keeps on the first round and from where it stopped after that.
 func (r *Relayer) FollowNullifiers(ctx context.Context) error {
-	src := follow.RPCSource{Client: r.rpc, Contract: r.cfg.Vault, Topics: newNullifierTopics(), PageLimit: 1000}
+	topics, err := newNullifierTopics()
+	if err != nil {
+		return err
+	}
+	src := follow.RPCSource{Client: r.rpc, Contract: r.cfg.Vault, Topics: topics, PageLimit: 1000}
 	for range nullifierReads {
 		h, err := r.rpc.GetHealth(ctx)
 		if err != nil {
@@ -371,10 +375,12 @@ func (r *Relayer) FollowNullifiers(ctx context.Context) error {
 	return nil
 }
 
-func newNullifierTopics() []protocol.TopicFilter {
-	sym := xdr.ScSymbol("new_nullifier")
-	name := xdr.ScVal{Type: xdr.ScValTypeScvSymbol, Sym: &sym}
-	return []protocol.TopicFilter{{{ScVal: &name}}}
+func newNullifierTopics() ([]protocol.TopicFilter, error) {
+	name, err := follow.Segment(vault.Symbol("new_nullifier"))
+	if err != nil {
+		return nil, err
+	}
+	return []protocol.TopicFilter{{name}}, nil
 }
 
 // readRoots reads the vault's root history.
@@ -543,7 +549,11 @@ func (r *Relayer) balanceLapses(ctx context.Context, address string, latest uint
 	if inst == nil {
 		return false, errors.New("relayer: the vault is not read yet")
 	}
-	key, err := vault.BalanceKey(inst.Config.Token, address)
+	holder, err := vault.AccountOf(address)
+	if err != nil {
+		return false, err
+	}
+	key, err := vault.BalanceKey(inst.Config.Token, holder)
 	if err != nil {
 		return false, err
 	}
@@ -557,9 +567,11 @@ func (r *Relayer) balanceLapses(ctx context.Context, address string, latest uint
 	return e.LiveUntil != nil && uint64(*e.LiveUntil) < uint64(latest)+balanceMargin, nil
 }
 
-// contractAddress reports a contract's address; a muxed address is an account's.
+// contractAddress reports a contract's address, or a muxed address of one; a muxed address of an
+// account is an account's.
 func contractAddress(address string) bool {
-	return strings.HasPrefix(address, "C")
+	account, err := vault.AccountOf(address)
+	return err == nil && strings.HasPrefix(account, "C")
 }
 
 // guard refuses while relaying is paused, and refuses the notes and destination of a relay that

@@ -1,0 +1,2 @@
+{"jsonrpc":"2.0","id":1,"method":"getEvents","params":{"startLedger":100,"endLedger":121,"filters":[{"type":"contract","contractIds":["CBYJTWEOBJL52FA7J7JNDVM65TW64PXO2EIQBF5YVEE3OROZSBVMP2N5"]}],"pagination":{"limit":50}}}
+{"jsonrpc":"2.0","id":2,"method":"getEvents","params":{"filters":[{"type":"contract","contractIds":["CBYJTWEOBJL52FA7J7JNDVM65TW64PXO2EIQBF5YVEE3OROZSBVMP2N5"]}],"pagination":{"cursor":"0000000429496733696-0000000000","limit":50}}}

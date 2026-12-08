@@ -11,6 +11,7 @@ import (
 	"time"
 
 	protocol "github.com/stellar/go-stellar-sdk/protocols/rpc"
+	"github.com/stellar/go-stellar-sdk/xdr"
 
 	"github.com/cyphras/cyphras-contracts/services/internal/rpc"
 	"github.com/cyphras/cyphras-contracts/services/internal/vault"
@@ -47,6 +48,15 @@ func aheadOfNode(err error, from uint32) bool {
 	}
 	latest, perr := strconv.ParseUint(m[2], 10, 32)
 	return perr == nil && uint64(from) > latest
+}
+
+// Segment is the topic filter segment that matches exactly v.
+func Segment(v xdr.ScVal) (protocol.SegmentFilter, error) {
+	raw, err := v.MarshalBinary()
+	if err != nil {
+		return protocol.SegmentFilter{}, err
+	}
+	return protocol.SegmentFilter{ScVal: raw}, nil
 }
 
 // RPCSource reads getEvents, following the cursor inside each range, so a full page only means

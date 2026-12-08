@@ -591,7 +591,11 @@ func (w *Watcher) checkTransfers(ctx context.Context, b follow.Batch, d chainsta
 			}
 		}
 	}
-	src := follow.RPCSource{Client: w.rpc, Contract: inst.Config.Token, Topics: transferFilters(w.cfg.Vault), PageLimit: 1000}
+	topics, err := transferFilters(w.cfg.Vault)
+	if err != nil {
+		return err
+	}
+	src := follow.RPCSource{Client: w.rpc, Contract: inst.Config.Token, Topics: topics, PageLimit: 1000}
 	events, err := src.Events(ctx, b.From, b.To)
 	if errors.Is(err, follow.ErrRetention) {
 		return nil
@@ -623,17 +627,30 @@ func (w *Watcher) checkTransfers(ctx context.Context, b follow.Batch, d chainsta
 // transferFilters match an asset contract's transfer events sent by the vault, with three topics
 // as SEP-41 has them or four as the Stellar Asset Contract has them, and the Stellar Asset
 // Contract's burn events from the vault, which a payment to the asset's issuer emits.
-func transferFilters(vaultID string) []protocol.TopicFilter {
-	transfer, burn := xdr.ScSymbol("transfer"), xdr.ScSymbol("burn")
-	name := xdr.ScVal{Type: xdr.ScValTypeScvSymbol, Sym: &transfer}
-	burned := xdr.ScVal{Type: xdr.ScValTypeScvSymbol, Sym: &burn}
-	from, _ := vault.Address(vaultID)
-	one := protocol.WildCardExactOne
-	return []protocol.TopicFilter{
-		{{ScVal: &name}, {ScVal: &from}, {Wildcard: &one}},
-		{{ScVal: &name}, {ScVal: &from}, {Wildcard: &one}, {Wildcard: &one}},
-		{{ScVal: &burned}, {ScVal: &from}, {Wildcard: &one}},
+func transferFilters(vaultID string) ([]protocol.TopicFilter, error) {
+	name, err := follow.Segment(vault.Symbol("transfer"))
+	if err != nil {
+		return nil, err
 	}
+	burned, err := follow.Segment(vault.Symbol("burn"))
+	if err != nil {
+		return nil, err
+	}
+	address, err := vault.Address(vaultID)
+	if err != nil {
+		return nil, err
+	}
+	from, err := follow.Segment(address)
+	if err != nil {
+		return nil, err
+	}
+	star := protocol.WildCardExactOne
+	one := protocol.SegmentFilter{Wildcard: &star}
+	return []protocol.TopicFilter{
+		{name, from, one},
+		{name, from, one, one},
+		{burned, from, one},
+	}, nil
 }
 
 // checkHotTransfers pages on any transfer of lumens or of the vault's asset out of a hot account
@@ -655,26 +672,36 @@ func (w *Watcher) checkHotTransfers(ctx context.Context, b follow.Batch) error {
 	if inst != nil && inst.Config.Token != w.cfg.Lumens {
 		contracts = append(contracts, watched{contract: inst.Config.Token, burns: true})
 	}
-	transfer, burn := xdr.ScSymbol("transfer"), xdr.ScSymbol("burn")
-	sent := xdr.ScVal{Type: xdr.ScValTypeScvSymbol, Sym: &transfer}
-	burned := xdr.ScVal{Type: xdr.ScValTypeScvSymbol, Sym: &burn}
-	one := protocol.WildCardExactOne
+	sent, err := follow.Segment(vault.Symbol("transfer"))
+	if err != nil {
+		return err
+	}
+	burned, err := follow.Segment(vault.Symbol("burn"))
+	if err != nil {
+		return err
+	}
+	star := protocol.WildCardExactOne
+	one := protocol.SegmentFilter{Wildcard: &star}
 	sender := map[string]HotAccount{}
 	for _, c := range contracts {
 		var topics []protocol.TopicFilter
 		for _, h := range w.cfg.HotAccounts {
-			from, err := vault.Address(h.Address)
+			address, err := vault.Address(h.Address)
 			if err != nil {
 				return err
 			}
-			topic, err := xdr.MarshalBase64(from)
+			topic, err := xdr.MarshalBase64(address)
 			if err != nil {
 				return err
 			}
 			sender[topic] = h
-			topics = append(topics, protocol.TopicFilter{{ScVal: &sent}, {ScVal: &from}, {Wildcard: &one}, {Wildcard: &one}})
+			from, err := follow.Segment(address)
+			if err != nil {
+				return err
+			}
+			topics = append(topics, protocol.TopicFilter{sent, from, one, one})
 			if c.burns {
-				topics = append(topics, protocol.TopicFilter{{ScVal: &burned}, {ScVal: &from}, {Wildcard: &one}})
+				topics = append(topics, protocol.TopicFilter{burned, from, one})
 			}
 		}
 		// A request takes at most five topic filters.

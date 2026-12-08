@@ -116,7 +116,7 @@ func Struct(fields ...Field) xdr.ScVal {
 	return xdr.ScVal{Type: xdr.ScValTypeScvMap, Map: &p}
 }
 
-// Address encodes a G, M or C strkey.
+// Address encodes a G, M, C or W strkey.
 func Address(s string) (xdr.ScVal, error) {
 	a, err := ScAddress(s)
 	if err != nil {
@@ -125,7 +125,7 @@ func Address(s string) (xdr.ScVal, error) {
 	return xdr.ScVal{Type: xdr.ScValTypeScvAddress, Address: &a}, nil
 }
 
-// ScAddress decodes a G, M or C strkey.
+// ScAddress decodes a G, M, C or W strkey.
 func ScAddress(s string) (xdr.ScAddress, error) {
 	if len(s) == 0 {
 		return xdr.ScAddress{}, malformed("empty address")
@@ -155,21 +155,34 @@ func ScAddress(s string) (xdr.ScAddress, error) {
 		}
 		mux := xdr.MuxedEd25519Account{Id: m.Med25519.Id, Ed25519: m.Med25519.Ed25519}
 		return xdr.ScAddress{Type: xdr.ScAddressTypeScAddressTypeMuxedAccount, MuxedAccount: &mux}, nil
+	case 'W':
+		raw, err := strkey.Decode(strkey.VersionByteMuxedContract, s)
+		if err != nil || len(raw) != 40 {
+			return xdr.ScAddress{}, malformed("muxed contract %q", s)
+		}
+		var mux xdr.MuxedContract
+		copy(mux.ContractId[:], raw[:32])
+		mux.Id = xdr.Uint64(binary.BigEndian.Uint64(raw[32:]))
+		return xdr.ScAddress{Type: xdr.ScAddressTypeScAddressTypeMuxedContract, MuxedContract: &mux}, nil
 	}
 	return xdr.ScAddress{}, malformed("address %q", s)
 }
 
-// AccountOf returns the G account behind a G or M address, and the address unchanged otherwise.
+// AccountOf returns the G account behind an M address, the C contract behind a W address, and the
+// address unchanged otherwise.
 func AccountOf(s string) (string, error) {
 	a, err := ScAddress(s)
 	if err != nil {
 		return "", err
 	}
-	if a.Type != xdr.ScAddressTypeScAddressTypeMuxedAccount {
-		return s, nil
+	switch a.Type {
+	case xdr.ScAddressTypeScAddressTypeMuxedAccount:
+		key := a.MuxedAccount.Ed25519
+		return strkey.Encode(strkey.VersionByteAccountID, key[:])
+	case xdr.ScAddressTypeScAddressTypeMuxedContract:
+		return strkey.Encode(strkey.VersionByteContract, a.MuxedContract.ContractId[:])
 	}
-	key := a.MuxedAccount.Ed25519
-	return strkey.Encode(strkey.VersionByteAccountID, key[:])
+	return s, nil
 }
 
 func symbolOf(v xdr.ScVal) (string, bool) {
@@ -250,14 +263,15 @@ func i128Of(v xdr.ScVal) (*big.Int, error) {
 	return n, nil
 }
 
-// addressOf decodes an Address or MuxedAddress into its strkey.
+// addressOf decodes an Address or MuxedAddress into its strkey, which is a W for a muxed contract.
 func addressOf(v xdr.ScVal) (string, error) {
 	a, ok := v.GetAddress()
 	if !ok {
 		return "", malformed("want address, got %v", v.Type)
 	}
 	switch a.Type {
-	case xdr.ScAddressTypeScAddressTypeAccount, xdr.ScAddressTypeScAddressTypeContract, xdr.ScAddressTypeScAddressTypeMuxedAccount:
+	case xdr.ScAddressTypeScAddressTypeAccount, xdr.ScAddressTypeScAddressTypeContract,
+		xdr.ScAddressTypeScAddressTypeMuxedAccount, xdr.ScAddressTypeScAddressTypeMuxedContract:
 	default:
 		return "", malformed("unexpected address type %v", a.Type)
 	}
