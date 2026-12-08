@@ -25,15 +25,15 @@
     }
   ],
   "services": {
-    "tag": "services-v1.3.1",
-    "commit": "12fb312fe5b5c03a986db9a5adf1d7b9caac7150",
+    "tag": "services-v1.3.2",
+    "commit": "52e2ca87d2ab125db2e9db23a2d0f4fc365887c3",
     "images": {
-      "indexer": "ghcr.io/cyphras/cyphras-contracts/indexer@sha256:d4bda968aaf88ee720191e8ed7525d289f6e5180b63d118fa1200605180e391c",
-      "relayer": "ghcr.io/cyphras/cyphras-contracts/relayer@sha256:95982421ee66817163c09955a9e28892d3388baebf6e5571d9706c75df58c82a",
-      "keeper": "ghcr.io/cyphras/cyphras-contracts/keeper@sha256:5fee8af64a635053be58c7103782b8d715435e83ed5c3c3314f4274eed71e8de",
-      "screening": "ghcr.io/cyphras/cyphras-contracts/screening@sha256:fbf2d1d59f8cf7edd6a7f5c1b12bd3828abb32d092e3dee25e055a3c0ae8f377",
-      "watcher": "ghcr.io/cyphras/cyphras-contracts/watcher@sha256:a1a44823e0c52bd2240482c1d06290066de44ba425a561661b78965aa93638ef",
-      "archive": "ghcr.io/cyphras/cyphras-contracts/archive@sha256:a94108ecb9103771e8b6d1f3ac02a9836adb835b93a19e48f301c9dd3f612cb4"
+      "indexer": "ghcr.io/cyphras/cyphras-contracts/indexer@sha256:5cce54cef2df86e242a3ae8d4319382553dbd9293812fba6a60291c319bc72fa",
+      "relayer": "ghcr.io/cyphras/cyphras-contracts/relayer@sha256:c306f6d6c229c134f22a161d3033b2574831bd0890ad354f3750313ac29a1326",
+      "keeper": "ghcr.io/cyphras/cyphras-contracts/keeper@sha256:41dc6cf0ef0ed2b0537b61ce7b3c93e78f93dcc8fd0eaf0b5ca8d1712eabaf9e",
+      "screening": "ghcr.io/cyphras/cyphras-contracts/screening@sha256:a9e8d0519d60b7bd2ffb14bdf6ad09c89402a00ed893d840df7526879e0f0bd0",
+      "watcher": "ghcr.io/cyphras/cyphras-contracts/watcher@sha256:db04002ce8b68ba0d03125357534f06fe978f46691e65a40cc49b9f22604940f",
+      "archive": "ghcr.io/cyphras/cyphras-contracts/archive@sha256:8defbd30cd15b21234041313761d5cdbae56b5e485e3e3b39155c3c4c2ed3ece"
     }
   }
 }
