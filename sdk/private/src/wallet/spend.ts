@@ -1,4 +1,4 @@
-import { Address, MuxedAccount } from "@stellar/stellar-base";
+import { Address, MuxedAccount } from "@stellar/stellar-sdk/base";
 import { decodeAddress, encodeAddress } from "../address.ts";
 import { hexToBytes, randomBytes } from "../bytes.ts";
 import { CyphrasError, fail } from "../errors.ts";

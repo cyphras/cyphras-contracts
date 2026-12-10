@@ -7,7 +7,7 @@ import {
   TransactionBuilder,
   nativeToScVal,
   xdr,
-} from "@stellar/stellar-base";
+} from "@stellar/stellar-sdk/base";
 import { bytesToHex, hexToBytes } from "../../src/bytes.ts";
 import { CyphrasError } from "../../src/errors.ts";
 import type { NetworkFee, NetworkFeeCaps, TransactionSigner } from "../../src/vault/invoke.ts";

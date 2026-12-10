@@ -1,4 +1,4 @@
-import { MuxedAccount } from "@stellar/stellar-base";
+import { MuxedAccount } from "@stellar/stellar-sdk/base";
 import { isMuxedAccountId } from "../extdata.ts";
 import type { Deposit, OwnedNote } from "./state.ts";
 

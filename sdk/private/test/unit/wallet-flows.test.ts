@@ -9,7 +9,7 @@ import {
   type Transaction,
   TransactionBuilder,
   xdr,
-} from "@stellar/stellar-base";
+} from "@stellar/stellar-sdk/base";
 import type { ArtifactName, ArtifactSource } from "../../src/artifacts.ts";
 import { utf8 } from "../../src/bytes.ts";
 import { type Deployment, PINNED_DEPLOYMENTS } from "../../src/deployments.ts";

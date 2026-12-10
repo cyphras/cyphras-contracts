@@ -1,4 +1,4 @@
-import { xdr } from "@stellar/stellar-base";
+import { xdr } from "@stellar/stellar-sdk/base";
 import { CyphrasError, fail } from "../errors.ts";
 import {
   type ArchiveManifest,

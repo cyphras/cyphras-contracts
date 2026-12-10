@@ -1,4 +1,4 @@
-import type { xdr } from "@stellar/stellar-base";
+import type { xdr } from "@stellar/stellar-sdk/base";
 import type { PinnedArtifacts } from "../artifacts.ts";
 import { bytesToHex, randomBytes } from "../bytes.ts";
 import type { Deployment } from "../deployments.ts";
@@ -20,6 +20,7 @@ import {
   queuedExit,
   strandedKey,
 } from "../vault/state.ts";
+import { decodeMuxedContract } from "../strkey.ts";
 import type { Services } from "./services.ts";
 import type { ScanKeys } from "./sync.ts";
 import { isActive } from "./sync.ts";
@@ -207,10 +208,11 @@ export function releaseRoom(core: Core, max: number): Room {
   };
 }
 
-// Who the exits among these IDs pay: the recipient of each payout and the relayer of each fee.
+// Who the exits among these IDs pay: the recipient of each payout and the relayer of each fee. A
+// muxed contract recipient is named by its contract, which holds the balance the payment credits.
 const payeesOf = (exits: Map<bigint, QueuedExitEntry>): string[] =>
   [...exits.values()].flatMap((e) => [
-    ...(e.payout > 0n ? [e.recipient] : []),
+    ...(e.payout > 0n ? [decodeMuxedContract(e.recipient)?.contract ?? e.recipient] : []),
     ...(e.fee > 0n ? [e.relayer] : []),
   ]);
 

@@ -6,7 +6,7 @@ import {
   Transaction,
   TransactionBuilder,
   xdr,
-} from "@stellar/stellar-base";
+} from "@stellar/stellar-sdk/base";
 import { bytesToHex } from "../bytes.ts";
 import { CyphrasError, type ErrorDetails, fail, isDeclinedSignature } from "../errors.ts";
 import {
@@ -982,7 +982,7 @@ async function attemptCall(
     auth?: xdr.SorobanAuthorizationEntry[],
     maxLedger?: number,
   ): Transaction => {
-    const options: TransactionBuilder.TransactionBuilderOptions = {
+    const options: NonNullable<ConstructorParameters<typeof TransactionBuilder>[1]> = {
       fee: fee.toString(),
       networkPassphrase: ctx.networkPassphrase,
     };

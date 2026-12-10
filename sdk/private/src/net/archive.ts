@@ -1,5 +1,5 @@
 import { sha256 } from "@noble/hashes/sha2";
-import { StrKey, scValToBigInt, xdr } from "@stellar/stellar-base";
+import { StrKey, scValToBigInt, xdr } from "@stellar/stellar-sdk/base";
 import { bytesToHex } from "../bytes.ts";
 import { CyphrasError, fail } from "../errors.ts";
 import { P } from "../field.ts";

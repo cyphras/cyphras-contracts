@@ -8,7 +8,7 @@ import { Fields, type FetchLike, MAX_REPLY_BYTES } from "../../src/net/http.ts";
 import { IndexerClient } from "../../src/net/indexer.ts";
 import { RelayerClient } from "../../src/net/relayer.ts";
 import { SorobanRpc } from "../../src/net/rpc.ts";
-import { StrKey, nativeToScVal, xdr } from "@stellar/stellar-base";
+import { StrKey, nativeToScVal, xdr } from "@stellar/stellar-sdk/base";
 import { IndexerSource, RpcEventSource } from "../../src/wallet/sources.ts";
 import { vaultErrorName } from "../../src/vault/errors.ts";
 import { parseVaultErrors } from "../../scripts/vault-errors.ts";

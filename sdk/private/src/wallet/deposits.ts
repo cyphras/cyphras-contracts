@@ -1,4 +1,4 @@
-import { Address, nativeToScVal, scValToBigInt, xdr } from "@stellar/stellar-base";
+import { Address, nativeToScVal, scValToBigInt, xdr } from "@stellar/stellar-sdk/base";
 import { hexToBytes } from "../bytes.ts";
 import { CyphrasError, fail } from "../errors.ts";
 import { extDataToScVal, isAccountId, txProofToScVal } from "../extdata.ts";

@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { StrKey } from "@stellar/stellar-base";
+import { StrKey } from "@stellar/stellar-sdk/base";
 import { type Deployment, PINNED_DEPLOYMENTS } from "../../src/deployments.ts";
 import { MemoryStore, SealedStore } from "../../src/storage.ts";
 import {

@@ -16,7 +16,7 @@
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { setTimeout as sleep } from "node:timers/promises";
-import { Keypair, type Transaction, TransactionBuilder } from "@stellar/stellar-base";
+import { Keypair, type Transaction, TransactionBuilder } from "@stellar/stellar-sdk";
 import {
   type ArtifactName,
   type ArtifactSource,

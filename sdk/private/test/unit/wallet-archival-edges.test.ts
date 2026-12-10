@@ -7,7 +7,7 @@ import {
   type Transaction,
   nativeToScVal,
   xdr,
-} from "@stellar/stellar-base";
+} from "@stellar/stellar-sdk/base";
 import { CyphrasError } from "../../src/errors.ts";
 import type { FetchLike } from "../../src/net/http.ts";
 import { isPersistent } from "../../src/net/rpc.ts";

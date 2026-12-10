@@ -1,5 +1,5 @@
 import { keccak_256 } from "@noble/hashes/sha3";
-import { Address, StrKey, nativeToScVal, xdr } from "@stellar/stellar-base";
+import { Address, StrKey, nativeToScVal, xdr } from "@stellar/stellar-sdk/base";
 import { bigIntToBytesBE, bytesToBigIntBE, bytesToHex, hexToBytes } from "./bytes.ts";
 import { CIPHERTEXT_LENGTH } from "./encryption.ts";
 import { fail } from "./errors.ts";

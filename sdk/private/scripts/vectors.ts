@@ -9,7 +9,7 @@ import { hmac } from "@noble/hashes/hmac";
 import { sha256, sha512 } from "@noble/hashes/sha2";
 import { base64 } from "@scure/base";
 import { mnemonicToSeedSync } from "@scure/bip39";
-import { StrKey } from "@stellar/stellar-base";
+import { StrKey } from "@stellar/stellar-sdk/base";
 import { encodeAddress } from "../src/address.ts";
 import { L, packPoint, scalarMul } from "../src/babyjub.ts";
 import {

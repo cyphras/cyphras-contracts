@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { Address, type Transaction, nativeToScVal, xdr } from "@stellar/stellar-base";
+import { Address, type Transaction, nativeToScVal, xdr } from "@stellar/stellar-sdk/base";
 import type { FetchLike } from "../../src/net/http.ts";
 import { MemoryStore } from "../../src/storage.ts";
 import { balanceKey } from "../../src/vault/state.ts";

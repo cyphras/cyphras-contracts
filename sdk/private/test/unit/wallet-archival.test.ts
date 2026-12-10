@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { Address, Keypair, type Transaction, nativeToScVal, xdr } from "@stellar/stellar-base";
+import { Address, Keypair, type Transaction, nativeToScVal, xdr } from "@stellar/stellar-sdk/base";
 import { hexToBytes } from "../../src/bytes.ts";
 import { CyphrasError } from "../../src/errors.ts";
 import type { NetworkFee, TransactionSigner } from "../../src/vault/invoke.ts";

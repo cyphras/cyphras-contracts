@@ -1,4 +1,4 @@
-import { StrKey, xdr } from "@stellar/stellar-base";
+import { StrKey, xdr } from "@stellar/stellar-sdk/base";
 import { CyphrasError, fail } from "../errors.ts";
 import { type FetchLike, Fields, requestJson } from "./http.ts";
 

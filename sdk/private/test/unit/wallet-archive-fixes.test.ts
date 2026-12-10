@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { describe, it } from "node:test";
-import { nativeToScVal, xdr } from "@stellar/stellar-base";
+import { nativeToScVal, xdr } from "@stellar/stellar-sdk/base";
 import { PINNED_DEPLOYMENTS } from "../../src/deployments.ts";
 import { CyphrasError } from "../../src/errors.ts";
 import { CommitmentTree } from "../../src/merkle.ts";

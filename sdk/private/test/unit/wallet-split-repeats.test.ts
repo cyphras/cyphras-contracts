@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { Address, nativeToScVal, xdr } from "@stellar/stellar-base";
+import { Address, nativeToScVal, xdr } from "@stellar/stellar-sdk/base";
 import { CyphrasError } from "../../src/errors.ts";
 import type { FetchLike } from "../../src/net/http.ts";
 import { type KeyValueStore, MemoryStore } from "../../src/storage.ts";

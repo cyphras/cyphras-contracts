@@ -11,7 +11,7 @@ import {
   TransactionBuilder,
   scValToBigInt,
   xdr,
-} from "@stellar/stellar-base";
+} from "@stellar/stellar-sdk/base";
 import { bytesToHex, hexToBytes } from "../../src/bytes.ts";
 import { type ExtData, type TxProof, type HostProof } from "../../src/extdata.ts";
 import { type EmittedEvent, MockVault, VaultError, map } from "./vault.ts";
